@@ -1,0 +1,235 @@
+:root {
+    --navy: #0f2b48;
+    --orange: #3b82f6;
+    --ink: #222d3b;
+    --bg: #f7f9fc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--ink);
+    background-color: #fff;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 70px 0;
+}
+
+.bg-light {
+    background-color: var(--bg);
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* 淡入动画 */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero首屏 */
+.hero {
+    position: relative;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+}
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('123.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index:  1;
+}
+.hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 43, 72, 0.75);
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+}
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+.hero .subtitle {
+    font-size: 1.15rem;
+    margin-bottom: 32px;
+    opacity: 0.92;
+    line-height: 1.8;
+}
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.btn {
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+.btn.primary {
+    background-color: var(--orange);
+    color: white;
+}
+.btn.primary:hover {
+    background-color: #2563eb;
+}
+.btn.outline {
+    border: 1px solid #fff;
+    color: white;
+}
+.btn.outline:hover {
+    background-color: rgba(255,255,255,0.15);
+}
+
+/* 关于我 */
+#about p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+/* 课程卡片 */
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+}
+.course-card {
+    background: #fff;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(15, 43, 72, 0.08);
+    border-top: 4px solid var(--orange);
+}
+.course-card h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+/* 统计板块 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+    text-align: center;
+}
+.stat-item .stat-num {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 6px;
+}
+.stat-item .stat-label {
+    color: var(--navy);
+    font-size: 1.05rem;
+}
+
+/* 联系 */
+.contact-info {
+    text-align: center;
+    font-size: 1.1rem;
+}
+.contact-info p {
+    margin: 10px 0;
+}
+
+footer {
+    background-color: var(--navy);
+    color: #fff;
+    text-align: center;
+    padding: 24px 0;
+    font-size: 0.9rem;
+}
+
+/* 移动端适配 */
+@media (max-width: 760px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    .course-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .section {
+        padding: 50px 0;
+    }
+}
+ /* ---------------------------------------------------------
+     1. 顶部导航
+     --------------------------------------------------------- */
+     header {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(11, 42, 74, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: space-between;
+        height: 62px;
+      }
+      .logo {
+        display: flex; align-items: center; gap: 9px;
+        color: #fff; font-weight: 800; font-size: 16px; letter-spacing: 0.02em;
+      }
+      /* 纯 CSS 画的"车轮"标志 */
+      .logo-mark {
+        width: 26px; height: 26px; border-radius: 50%;
+        border: 3px solid var(--orange);
+        position: relative;
+      }
+      .logo-mark::after {
+        content: ""; position: absolute; inset: 5px;
+        border-radius: 50%; background: var(--orange); opacity: 0.65;
+      }
+      nav ul { display: flex; gap: 26px; list-style: none; }
+      nav a {
+        color: rgba(255, 255, 255, 0.82); text-decoration: none;
+        font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent;
+        transition: color 0.2s, border-color 0.2s;
+      }
+      nav a:hover { color: #fff; border-color: var(--orange); }
